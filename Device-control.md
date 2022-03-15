@@ -42,6 +42,7 @@ Some special functions to achieve the following
 - sleep for some milliseconds
 - fake a connected headset
 - fake a disconnected headset
+- direct login to local admin
 ```
 await dev.restart()
 await dev.factoryReset()
@@ -49,6 +50,7 @@ await dev.scrollUntil('Settings')
 await dev.sleep(2000)
 await dev.fakeHeadsetConnected()
 await dev.fakeHeadsetDisconnected()
+await dev.goToAdmin()
 ```
 
 #### Supported keys
