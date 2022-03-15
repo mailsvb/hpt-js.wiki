@@ -16,6 +16,16 @@ await dev.hookOff()
 await dev.hookOn()
 ```
 
+#### Navigation
+Handling the navigation can be done with simple calls to the below functions.
+```
+await dev.up()
+await dev.down()
+await dev.left()
+await dev.right()
+await dev.ok()
+```
+
 #### Key press
 Simulating a key press can be done in a simple way. For a normal or long key press of the corresponding key.
 ```
