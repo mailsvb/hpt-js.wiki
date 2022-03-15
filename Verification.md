@@ -1,0 +1,143 @@
+If you want to verify the state of an LED, Display or call state, there are some functions that can help you.
+Every function will emit an error event on the device when the assertion has failed. This allows you to stop a failing test case at a central point in your test code.
+
+##### Verify LED state
+To verify the state of an LED, simply call the below method.
+```
+dev.assertKeyState(KEYS.KEY_LOUDSPEAKER, 'STEADY', 'GREEN')
+```
+
+##### Verify Call state
+To verify the call state of the device, simply call the below method. You can provide a string or an array of strings.
+```
+dev.assertCallState('serviceInitiated')
+dev.assertCallState(['established', 'retrieved'])
+```
+
+The following states are possible
+```
+acceptCall
+alternateCall
+answerCall
+callBackCallRelated
+callBackMessageCallRelated
+campOnCall
+clearCall
+clearConnection
+conferenceCall
+consultationCall
+deflectCall
+dialDigits
+directedPickupCall
+groupPickupCall
+holdCall
+intrudeCall
+joinCall
+makeCall
+makePredictiveCall
+parkCall
+reconnectCall
+retrieveCall
+sendMessage
+singleStepConferenceCall
+singleStepTransferCall
+transferCall
+bridged
+callCleared
+conferenced
+connectionCleared
+delivered
+digitsDialled
+diverted
+established
+failed
+held
+networkCapabilitiesChanged
+networkReached
+offered
+originated
+queued
+retrieved
+serviceInitiated
+transferred'
+```
+
+##### Verify toast/notification
+To verify the last text displayed in a toast message (CP400,CP600,CP700) / popup notification (CP100,CP200), call the following method.
+```
+dev.assertToast('call ended')
+dev.assertNotification('call ended')
+```
+
+##### Verify selected item
+To verify the current selected item by calling the following function.
+```
+dev.assertSelectedItem('Settings')
+```
+
+##### Verify idle state
+To verify the phone is idle, several checks will be performed specific to the device type.
+```
+dev.assertIdleState()
+```
+
+##### Verify dialling state
+To verify the phone is ready to dial a number, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+```
+dev.assertDiallingState({ loudspeaker: true, headset: false })
+```
+
+##### Verify incoming call state
+To verify the phone is receiving an incoming call, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- headset (true/false): to be set when headset is connected
+```
+dev.assertIncomingCall({ headset: true })
+```
+
+##### Verify outgoing call state
+To verify the phone is making an outgoing call, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+```
+dev.assertOutgoingCall({ loudspeaker: true, headset: false })
+```
+
+##### Verify connected call state
+To verify the phone is in an active call, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+```
+dev.assertConnectedCall({ loudspeaker: true, headset: false })
+```
+
+##### Verify hold call state
+To verify the phone is holding a call, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+```
+dev.assertHoldState({ loudspeaker: true, headset: false })
+```
+
+##### Verify held call state
+To verify the phone is being held in a call, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+```
+dev.assertHeldState({ loudspeaker: true, headset: false })
+```
+
+##### Verify call ended and phone is idle
+To verify the phone has ended a call and is idle, several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- remotePartyNumber (string): the remote party number from the previous call, to verify against toast messages/popup notifications
+```
+dev.assertEndedCallIdle({ remotePartyNumber: '123' })
+```
