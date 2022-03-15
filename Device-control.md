@@ -9,6 +9,13 @@ Or simply provide the number to dial yourself.
 await dev.dial('*86')
 ```
 
+#### Handset
+Controling the handset can be done using 2 functions for lifting or hang up
+```
+await dev.hookOff()
+await dev.hookOn()
+```
+
 #### Key press
 Simulating a key press can be done in a simple way. For a normal or long key press of the corresponding key.
 ```
