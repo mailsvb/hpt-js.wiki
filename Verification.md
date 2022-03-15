@@ -13,54 +13,7 @@ To verify the call state of the device, simply call the below method. You can pr
 dev.assertCallState('serviceInitiated')
 dev.assertCallState(['established', 'retrieved'])
 ```
-
-The following states are possible
-```
-acceptCall
-alternateCall
-answerCall
-callBackCallRelated
-callBackMessageCallRelated
-campOnCall
-clearCall
-clearConnection
-conferenceCall
-consultationCall
-deflectCall
-dialDigits
-directedPickupCall
-groupPickupCall
-holdCall
-intrudeCall
-joinCall
-makeCall
-makePredictiveCall
-parkCall
-reconnectCall
-retrieveCall
-sendMessage
-singleStepConferenceCall
-singleStepTransferCall
-transferCall
-bridged
-callCleared
-conferenced
-connectionCleared
-delivered
-digitsDialled
-diverted
-established
-failed
-held
-networkCapabilitiesChanged
-networkReached
-offered
-originated
-queued
-retrieved
-serviceInitiated
-transferred'
-```
+The supported state can be found [here](#call-states)
 
 ##### Verify toast/notification
 To verify the last text displayed in a toast message (CP400,CP600,CP700) / popup notification (CP100,CP200), call the following method.
@@ -140,4 +93,52 @@ This method accepts a json object containing boolean parameters
 - remotePartyNumber (string): the remote party number from the previous call, to verify against toast messages/popup notifications
 ```
 dev.assertEndedCallIdle({ remotePartyNumber: '123' })
+```
+
+#### Call states
+```
+acceptCall
+alternateCall
+answerCall
+callBackCallRelated
+callBackMessageCallRelated
+campOnCall
+clearCall
+clearConnection
+conferenceCall
+consultationCall
+deflectCall
+dialDigits
+directedPickupCall
+groupPickupCall
+holdCall
+intrudeCall
+joinCall
+makeCall
+makePredictiveCall
+parkCall
+reconnectCall
+retrieveCall
+sendMessage
+singleStepConferenceCall
+singleStepTransferCall
+transferCall
+bridged
+callCleared
+conferenced
+connectionCleared
+delivered
+digitsDialled
+diverted
+established
+failed
+held
+networkCapabilitiesChanged
+networkReached
+offered
+originated
+queued
+retrieved
+serviceInitiated
+transferred'
 ```
