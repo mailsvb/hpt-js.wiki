@@ -32,6 +32,7 @@ Simulating a key press can be done in a simple way. For a normal or long key pre
 await dev.normalKeyPress(KEYS.KEY_LOUDSPEAKER)
 await dev.longKeyPress(KEYS.KEY_AST)
 ```
+You can find all keys [here](#supported-keys)
 
 #### Special functions
 Some special functions to achieve the following
