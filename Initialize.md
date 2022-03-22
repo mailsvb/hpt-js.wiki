@@ -11,8 +11,11 @@ await dev.init(true, 180).then(console.log).catch(console.error)
 
 #### Logging
 Logging is provided via events.
+- log: provides details on calling exposed functions
+- messages: contains the raw content of data exchanged between hpt-js and device.
 ```
 dev.on('log', console.log)
+dev.on('messages', console.log)
 ```
 
 #### Events
