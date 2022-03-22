@@ -1,12 +1,17 @@
 #### Connect
 In order to connect to an OpenScape DeskPhone CP device, you need its IP address and admin password.
-When running the init method, you can provide 2 parameters.
+When running the init method, you can provide an object with the following parameters.
 
-1. Boolean: (True/False) Initiate the Instrumentation Service to control the device and receive notifications from LED, Display, etc.
-2. Integer: (Seconds) Try for the provided timeout in seconds to connect to the device.
+1. initTestMode: Boolean(True/False) Initiate the Instrumentation Service to control the device and receive notifications from LED, Display, etc.
+2. timeout: int(seconds) Try for the provided timeout in seconds to connect to the device.
 ```
 const dev = new Device('1.2.3.4', '123456');
-await dev.init(true, 180).then(console.log).catch(console.error)
+await dev.init({initTestMode: true, timeout: 180}).then(console.log).catch(console.error)
+```
+
+When done running the test case, you should run the shutdown method to disconnect from the phone.
+```
+await dev.shutdown()
 ```
 
 #### Logging
