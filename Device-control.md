@@ -46,7 +46,7 @@ Some special functions to achieve the following
 ```
 await dev.restart()
 await dev.factoryReset()
-await dev.scrollUntil('Settings')
+await dev.scrollUntil('Settings') or await dev.scrollUntil(['End', 'Disconnect'])
 await dev.sleep(2000)
 await dev.fakeHeadsetConnected()
 await dev.fakeHeadsetDisconnected()
