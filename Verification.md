@@ -88,6 +88,16 @@ This method accepts a json object containing boolean parameters
 dev.assertHeldState({ loudspeaker: true, headset: false })
 ```
 
+##### Verify consultation call state
+To verify the phone is in consultation callstate , several checks will be performed specific to the device type.
+This method accepts a json object containing boolean parameters
+- loudspeaker (true/false): to be set when call was made via loudspeaker
+- headset (true/false): to be set when call was made via headset
+- remotePartyNumber (string): the remote party ID to be verified in the toast message on CP HI
+```
+dev.assertConsultationCallState({ loudspeaker: true, headset: false, remotePartyNumber: '1234' })
+```
+
 ##### Verify call ended and phone is idle
 To verify the phone has ended a call and is idle, several checks will be performed specific to the device type.
 This method accepts a json object containing boolean parameters
