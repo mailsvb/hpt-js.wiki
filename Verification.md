@@ -74,8 +74,9 @@ To verify the phone is holding a call, several checks will be performed specific
 This method accepts a json object containing boolean parameters
 - loudspeaker (true/false): to be set when call was made via loudspeaker
 - headset (true/false): to be set when call was made via headset
+- remotePartyNumber (string): the remote party ID to be verified in the toast message on CP HI
 ```
-dev.assertHoldState({ loudspeaker: true, headset: false })
+dev.assertHoldState({ loudspeaker: true, headset: false, remotePartyNumber: '1234' })
 ```
 
 ##### Verify held call state
