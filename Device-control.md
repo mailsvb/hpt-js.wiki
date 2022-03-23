@@ -9,6 +9,12 @@ Or simply provide the number to dial yourself.
 await dev.dial('*86')
 ```
 
+#### Writing
+You can write text by using this function, when there is a text input field. Supported are all characters, that can be typed via keypad when language is set to english.
+```
+await devA.write('Free text!')
+```
+
 #### Handset
 Controling the handset can be done using 2 functions for lifting or hang up
 ```
