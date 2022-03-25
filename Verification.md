@@ -51,10 +51,11 @@ dev.assertDiallingState({ loudspeaker: true, headset: false })
 
 ##### Verify incoming call state
 To verify the phone is receiving an incoming call, several checks will be performed specific to the device type.
-This method accepts a json object containing boolean parameters
+This method accepts a json object containing the following parameters
 - headset (true/false): to be set when headset is connected
+- remotePartyInfo (string): to be set when remote party information should be verified
 ```
-dev.assertIncomingCall({ headset: true })
+dev.assertIncomingCall({ headset: true, remotePartyInfo: 'Test User' })
 ```
 
 ##### Verify outgoing call state
@@ -62,8 +63,9 @@ To verify the phone is making an outgoing call, several checks will be performed
 This method accepts a json object containing boolean parameters
 - loudspeaker (true/false): to be set when call was made via loudspeaker
 - headset (true/false): to be set when call was made via headset
+- remotePartyInfo (string): to be set when remote party information should be verified
 ```
-dev.assertOutgoingCall({ loudspeaker: true, headset: false })
+dev.assertOutgoingCall({ loudspeaker: true, headset: false, remotePartyInfo: 'Test User' })
 ```
 
 ##### Verify connected call state
@@ -71,8 +73,9 @@ To verify the phone is in an active call, several checks will be performed speci
 This method accepts a json object containing boolean parameters
 - loudspeaker (true/false): to be set when call was made via loudspeaker
 - headset (true/false): to be set when call was made via headset
+- remotePartyInfo (string): to be set when remote party information should be verified
 ```
-dev.assertConnectedCall({ loudspeaker: true, headset: false })
+dev.assertConnectedCall({ loudspeaker: true, headset: false, remotePartyInfo: 'Test User' })
 ```
 
 ##### Verify hold call state
