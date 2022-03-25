@@ -28,6 +28,12 @@ To verify the current selected item by calling the following function.
 dev.assertSelectedItem('Settings')
 ```
 
+#### Verify remote party information
+To verify the display information of the remote party when connected, incoming or outgoing call. Can show name, number or both.
+```
+dev.assertRemotePartyInfo('123 Test User')
+```
+
 ##### Verify idle state
 To verify the phone is idle, several checks will be performed specific to the device type.
 ```
