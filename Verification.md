@@ -169,3 +169,18 @@ retrieved
 serviceInitiated
 transferred'
 ```
+
+##### DEVICE_TYPE
+```
+NONE=0
+CP100=10
+CP110=11
+CP200=20
+CP205=21
+CP210=22
+CP400=30
+CP410=31
+CP600=40
+CP700=50
+CP710=51
+```
