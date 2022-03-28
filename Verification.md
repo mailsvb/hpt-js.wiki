@@ -115,7 +115,14 @@ This method accepts a json object containing boolean parameters
 dev.assertEndedCallIdle({ remotePartyNumber: '123' })
 ```
 
-#### Call states
+##### Methods to verify connected device
+Some simple methods to identify and verify the connected device
+```
+dev.getPhoneNumber() returns the configured phone number as string
+dev.getDeviceType() returns the device type as number (reference to DEVICE_TYPE)
+```
+
+##### Call states
 ```
 acceptCall
 alternateCall
