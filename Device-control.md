@@ -49,6 +49,7 @@ Some special functions to achieve the following
 - fake a connected headset
 - fake a disconnected headset
 - direct login to local admin
+- get audio codec negotiated for a call
 ```
 await dev.restart()
 await dev.factoryReset()
@@ -57,6 +58,7 @@ await dev.sleep(2000)
 await dev.fakeHeadsetConnected()
 await dev.fakeHeadsetDisconnected()
 await dev.goToAdmin()
+await dev.getCodec()
 ```
 
 #### Supported keys
