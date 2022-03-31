@@ -122,6 +122,22 @@ dev.getPhoneNumber() returns the configured phone number as string
 dev.getDeviceType() returns the device type as number (reference to DEVICE_TYPE)
 ```
 
+##### Method to verify negotiated audio codec
+A simple method to verify the negotiated audio codec of an established call
+```
+dev.getCodec() returns the negotiated codec of an established call as string
+```
+
+##### Method to verify speechpath in a call
+Verify the speechpath in an established call. This method accepts a json object containing the following parameters:
+- otherDevice (Device): must be set. The remote party device object for the current call.
+- length (number in ms): the length of the speech path test run. Defaults to 5000 ms.
+- minQuality (number 1-5): the minimum value for VQT (speech quality) for the test result. Defaults to 3.
+```
+devA.testSpeechPathTo({ otherDevice: devB, length: 5000, minQuality: 3 })
+devB.testSpeechPathTo({ otherDevice: devA, length: 5000, minQuality: 3 })
+```
+
 ##### Call states
 ```
 acceptCall
