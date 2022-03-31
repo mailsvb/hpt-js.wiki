@@ -14,7 +14,7 @@ async function quitTest(success, errorMsg) {
     for (let i=0; i < allDevices.length; i++) {
         await allDevices[i].shutdown();
     }
-    process.exit();
+    process.exit(success ? 0 : 1);
 }
 
 for (let i=0; i < allDevices.length; i++) {
