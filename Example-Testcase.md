@@ -1,6 +1,6 @@
 An example basic call test case with 2 devices included
 ```
-const { Device, KEYS } = require('../hpt.js')
+const { Device, KEYS, DEVICE_TYPE } = require('./hpt.js')
 
 const testName = 'Basic Call 2 devices'
 
@@ -28,12 +28,14 @@ process.on('SIGINT', quitTest.bind(null, false, 'aborting testcase...'));
 async function runTest() {
     console.log(`Initializing ${testName}`);
     for (let i=0; i < allDevices.length; i++) {
-        await allDevices[i].init(true /* init test if */).then(console.log).catch(err => { console.error(err); quitTest(false); })
+        await allDevices[i].init().then(console.log).catch(err => { quitTest(false, (err && err.message) || err); })
     }
     await devA.sleep(500)
 
     console.log(`Configuring ${testName}`)
-    allDevices.forEach(async dev => { await dev.setConfig({'clear-conversations': 'true', 'language': 'en', 'landing-screen': '2'}) })
+    for (let i=0; i < allDevices.length; i++) {
+        await allDevices[i].setConfig({'clear-conversations': 'true', 'language': 'en', 'landing-screen': '2'});
+    }
     await devA.sleep(5000)
 
     console.log(`Executing ${testName}`)
