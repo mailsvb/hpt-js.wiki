@@ -56,6 +56,9 @@ async function runTest() {
     devA.assertConnectedCall({ loudspeaker: false, headset: false })
     devB.assertConnectedCall({ loudspeaker: false, headset: false })
 
+    await devA.testSpeechPathTo({ otherDevice: devB, length: 5000, minQuality: 3})
+    await devB.testSpeechPathTo({ otherDevice: devA, length: 5000, minQuality: 3})
+
     await devB.sleep(5000)
     await devA.hookOn()
     await devB.hookOn()
