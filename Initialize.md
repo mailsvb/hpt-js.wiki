@@ -29,12 +29,15 @@ Events will be provided on changes to the current state.
 - display: the parsed display state object
 - led: led state changes
 - key: key press and release events
-
+- tone: tones being started or stopped
+- km: key module displey updates
 ```
 dev.on('call', console.log)
 dev.on('display', console.log)
 dev.on('led', console.log)
 dev.on('key', console.log)
+dev.on('tone', console.log)
+dev.on('km', console.log)
 ```
 
 #### Errors
