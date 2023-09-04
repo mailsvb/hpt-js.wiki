@@ -129,13 +129,23 @@ dev.getCodec() returns the negotiated codec of an established call as string
 ```
 
 ##### Method to verify speechpath in a call
-Verify the speechpath in an established call. This method accepts a json object containing the following parameters:
+Verify the speechpath in an established call between 2 devices. This method accepts a json object containing the following parameters:
 - otherDevice (Device): must be set. The remote party device object for the current call.
 - length (number in ms): the length of the speech path test run. Defaults to 5000 ms.
 - minQuality (number 1-5): the minimum value for VQT (speech quality) for the test result. Defaults to 3.
 ```
 devA.testSpeechPathTo({ otherDevice: devB, length: 5000, minQuality: 3 })
 devB.testSpeechPathTo({ otherDevice: devA, length: 5000, minQuality: 3 })
+```
+
+##### Method to verify speechpath in one direction
+Verify the speechpath in an established call between the connected device and a random remote device capable of handling the proprietary speechpath test commands.
+```
+devA.startSpeechTestTransmit();
+devA.stopSpeechTestTransmit();
+devA.startSpeechTestReceive();
+devA.stopSpeechTestReceive();
+devA.getSpeechTestResults();
 ```
 
 ##### Call states
